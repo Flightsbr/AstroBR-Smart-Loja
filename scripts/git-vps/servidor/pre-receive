@@ -1,0 +1,20 @@
+#!/bin/sh
+# Apenas novos commits imutáveis. O Git fornece os objetos em quarentena.
+set -eu
+export GIT_NO_REPLACE_OBJECTS=1
+deny() {
+    echo "Recebimento recusado. Use apenas um novo candidato com SHA completo." >&2
+    exit 1
+}
+case "$(git rev-parse --show-object-format)" in
+    sha1) size=40 ;;
+    sha256) size=64 ;;
+    *) deny ;;
+esac
+while read -r old new ref; do
+    [ "${#old}" -eq "$size" ] && [ "${#new}" -eq "$size" ] || deny
+    case "$old" in *[!0]*) deny ;; esac
+    case "$new" in "$old"|*[!0-9a-f]*) deny ;; esac
+    [ "$ref" = "refs/heads/candidatos/$new" ] || deny
+    [ "$(git cat-file -t "$new")" = commit ] || deny
+done

@@ -1,0 +1,10 @@
+{
+  "name": "AstroBR-Smart-Loja",
+  "fast": [],
+  "full": [
+    [".", "node", "--check", "scripts/git-vps/cli.mjs"],
+    [".", "node", "--test", "scripts/git-vps/test.mjs"]
+  ],
+  "notes": "Sem aplicação ou suíte de testes na base examinada. Defina e valide o perfil ao incluir o primeiro código funcional. Neste perfil, somente documentação e a infraestrutura Git estão autorizadas. O teste de transporte por SSH simulado requer Linux ou WSL.",
+  "docsOnly": true
+}
